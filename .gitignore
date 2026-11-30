@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Homework reports live in a separate private repo (QA_89M_homework)
+homework/
