@@ -5,9 +5,9 @@
     ввести текст, прочитать текст, проверить видимость;
   * шапка сайта (header) - она одинаковая на КАЖДОЙ странице, поэтому её
     локаторы и методы живут в базовом классе: ссылки Register / Log in /
-    Log out и email вошедшего пользователя.
+    Log out, email вошедшего пользователя и корзина (Shopping cart) с числом товаров.
 
-Конкретные страницы (LoginPage, RegistrationPage) наследуются от BasePage
+Конкретные страницы (LoginPage, RegistrationPage, ProductPage, CartPage) наследуются от BasePage
 и не повторяют код ожиданий. Проверок (assert) здесь нет - они в тестах.
 """
 # By - стратегии поиска: By.ID, By.CSS_SELECTOR, By.XPATH...
@@ -37,6 +37,13 @@ class BasePage:
     # вошедшего пользователя. Класс "account" есть и у ссылок в подвале,
     # поэтому ограничиваем поиск блоком шапки div.header-links
     ACCOUNT_LINK = (By.CSS_SELECTOR, "div.header-links a.account")
+    # <a class="ico-cart" href="/cart"><span class="cart-label">Shopping cart</span>
+    #   <span class="cart-qty">(0)</span></a> - корзина в шапке (HW 10.12.2026).
+    # Есть и у гостя: корзина гостя хранится на сервере и привязана к cookie
+    CART_LINK = (By.CSS_SELECTOR, "div.header-links a.ico-cart")
+    # Количество товаров в корзине в виде текста "(N)"; после AJAX-добавления
+    # товара сайт сам обновляет это число без перезагрузки страницы
+    CART_QTY = (By.CSS_SELECTOR, "div.header-links span.cart-qty")
 
     def __init__(self, driver):
         # driver создаёт фикстура в conftest.py, страница его только использует
@@ -103,6 +110,16 @@ class BasePage:
     def get_account_email(self):
         """Email вошедшего пользователя из шапки."""
         return self.get_text(self.ACCOUNT_LINK)
+
+    def get_cart_quantity(self):
+        """Число товаров в корзине из шапки: "(2)" -> 2 (HW 10.12.2026)."""
+        # strip("()") убирает скобки по краям строки, int() превращает "2" в 2
+        return int(self.get_text(self.CART_QTY).strip("()"))
+
+    def open_cart_from_header(self):
+        """Перейти в корзину по ссылке "Shopping cart" в шапке."""
+        self.click(self.CART_LINK)
+        self.wait.until(EC.url_contains("/cart"), message="Не открылся URL /cart")
 
     def logout(self):
         """Нажать "Log out" и дождаться, что снова появилась ссылка "Log in"."""

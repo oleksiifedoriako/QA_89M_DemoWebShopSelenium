@@ -34,3 +34,22 @@ def generate_user():
         # он живёт только в памяти во время теста
         password="Qa89m_" + secrets.token_hex(4),
     )
+
+
+# ----------------------------------------------------------------------
+# Товары для тестов корзины (HW 10.12.2026)
+# ----------------------------------------------------------------------
+@dataclass(frozen=True)
+class Product:
+    """Товар Demo Web Shop: точное название (как на сайте) и адрес страницы.
+
+    frozen=True - объект нельзя случайно изменить в тесте (это константа).
+    """
+    name: str
+    path: str
+
+
+# Простые товары без обязательных опций (цвет, размер, процессор...):
+# у них кнопка "Add to cart" сразу кладёт товар в корзину.
+LAPTOP = Product(name="14.1-inch Laptop", path="/141-inch-laptop")
+BOOK = Product(name="Computing and Internet", path="/computing-and-internet")

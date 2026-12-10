@@ -17,6 +17,13 @@ Other course projects: [QA_89M_IlCarro](https://github.com/oleksiifedoriako/QA_8
   in the header; login asserts the Log out link is displayed. Test users are generated on each run.
   Code: [`pages/`](pages/), [`tests/`](tests/), [`conftest.py`](conftest.py),
   [`utils/test_data.py`](utils/test_data.py)
+- HW 10.12.2026: POM - add to cart / remove from cart. `ProductPage` (add to cart with explicit
+  waits for the AJAX notification and the header counter), `CartPage` (product list, remove via
+  "Remove" checkbox + "Update shopping cart"), cart locators in `BasePage` header. Positive tests
+  assert the cart contains exactly the added product and that the removed product is gone.
+  The remove test is independent: fixture `cart_with_products` puts the products in the cart first.
+  Code: [`pages/product_page.py`](pages/product_page.py), [`pages/cart_page.py`](pages/cart_page.py),
+  [`tests/test_cart.py`](tests/test_cart.py), [`conftest.py`](conftest.py)
 
 ## Run
 
@@ -30,6 +37,12 @@ POM tests (pytest). Each run registers a new generated user (`qa89m_<timestamp>@
 
 ```bash
 python -m pytest -v
+```
+
+Cart tests only (guest cart, no login needed):
+
+```bash
+python -m pytest tests/test_cart.py -v
 ```
 
 Headless (PowerShell): `$env:HEADLESS = "1"; python -m pytest -v`.
